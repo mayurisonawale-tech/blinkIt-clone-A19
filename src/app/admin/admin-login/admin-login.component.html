@@ -1,0 +1,30 @@
+<div class="admin-login-container">
+  <h2>Admin Login</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    @let username = form.controls.username;
+    <div class="form-group">
+      <label for="username">UserName</label>
+      <input id="username" formControlName="username" type="text" class="form-control" placeholder="Enter Username" autocomplete="username" />
+      @if (username.invalid && username.touched) {
+        <div class="error">Username is required.</div>
+      }
+    </div>
+
+    @let password = form.controls.password;
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" formControlName="password" type="password" class="form-control" placeholder="Enter Password" autocomplete="current-password" />
+      @if (password.invalid && password.touched) {
+        <div class="error">Password is required.</div>
+      }
+    </div>
+
+    <button type="submit" class="login-button" [disabled]="form.invalid || auth.isPending()">
+      {{ auth.isPending() ? 'Signing in…' : 'Login' }}
+    </button>
+
+    @if (auth.error(); as error) {
+      <p class="form-error" role="alert">{{ error }}</p>
+    }
+  </form>
+</div>

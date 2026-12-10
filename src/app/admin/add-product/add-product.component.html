@@ -1,0 +1,136 @@
+<div class="add-product-container">
+  <a class="go-back-button" routerLink="/admin/add-category">← Go Back</a>
+
+  <div class="add-product-form-container">
+    <form [formGroup]="addForm" (ngSubmit)="submitAdd()">
+      @let name = addForm.controls.productName;
+      <div class="form-group">
+        <label for="productName">Product name</label>
+        <input id="productName" formControlName="productName" type="text" class="formControl" placeholder="Enter Product Name" />
+        @if (name.invalid && name.touched) {
+          <div class="error">Product name is required.</div>
+        }
+      </div>
+
+      @let description = addForm.controls.productDescription;
+      <div class="form-group">
+        <label for="productDescription">Description</label>
+        <input id="productDescription" formControlName="productDescription" type="text" class="formControl" placeholder="Enter Product Description" />
+        @if (description.invalid && description.touched) {
+          <div class="error">Product description is required.</div>
+        }
+      </div>
+
+      @let image = addForm.controls.productImage;
+      <div class="form-group">
+        <label for="productImage">Image URL</label>
+        <input id="productImage" formControlName="productImage" type="url" class="formControl" placeholder="Enter Product Image" />
+        @if (image.invalid && image.touched) {
+          <div class="error">Product image URL is required.</div>
+        }
+      </div>
+
+      @let price = addForm.controls.productPrice;
+      <div class="form-group">
+        <label for="productPrice">Price</label>
+        <input id="productPrice" formControlName="productPrice" type="number" min="1" step="1" class="formControl" placeholder="Enter Product price" />
+        @if (price.invalid && price.touched) {
+          <div class="error">Product price is required and must be a valid number.</div>
+        }
+      </div>
+
+      <button type="submit" class="submit-button" [disabled]="addForm.invalid || admin.isPending()">
+        {{ admin.isPending() && !editing() ? 'Saving…' : 'Add Product' }}
+      </button>
+
+      @if (!editing() && admin.error(); as error) {
+        <p class="form-error" role="alert">{{ error }}</p>
+      }
+      @if (notice(); as message) {
+        <p class="form-success" role="status">{{ message }}</p>
+      }
+    </form>
+  </div>
+
+  <div class="product-list-container">
+    <h2>Products for Category: {{ categoryName() }}</h2>
+
+    @if (products.isLoading() && !products.hasValue()) {
+      <p class="state-message">Loading products…</p>
+    } @else if (products.error()) {
+      <p class="state-message">
+        Could not load products. <button type="button" class="edit-proudct-btn" (click)="products.reload()">Retry</button>
+      </p>
+    } @else {
+      <ul>
+        @for (product of products.value(); track product._id) {
+          <li>
+            <img [src]="product.imageURL" [alt]="product.productName" loading="lazy" />
+            <div class="product-info">
+              <h3>{{ product.productName }}</h3>
+              <p>{{ product.description }}</p>
+              <p>Price: {{ product.price | currency: 'INR' }}</p>
+            </div>
+            <button type="button" class="edit-proudct-btn" (click)="openEdit(product)">Edit</button>
+          </li>
+        } @empty {
+          <li class="state-message">No products available for this category.</li>
+        }
+      </ul>
+    }
+  </div>
+</div>
+
+<app-modal [open]="!!editing()" label="Edit product" (closed)="closeEdit()">
+  <div class="edit-product-form-container">
+    <div class="edit-product-header">
+      <h3>Edit product</h3>
+      <button type="button" class="close-button" aria-label="Close" (click)="closeEdit()">✕</button>
+    </div>
+    <form [formGroup]="editForm" (ngSubmit)="submitEdit()">
+      @let editName = editForm.controls.productName;
+      <div class="form-group">
+        <label for="editProductName">Product name</label>
+        <input id="editProductName" formControlName="productName" type="text" class="formControl" placeholder="Enter Product Name" />
+        @if (editName.invalid && editName.touched) {
+          <div class="error">Product name is required.</div>
+        }
+      </div>
+
+      @let editDescription = editForm.controls.productDescription;
+      <div class="form-group">
+        <label for="editProductDescription">Description</label>
+        <input id="editProductDescription" formControlName="productDescription" type="text" class="formControl" placeholder="Enter Product Description" />
+        @if (editDescription.invalid && editDescription.touched) {
+          <div class="error">Product description is required.</div>
+        }
+      </div>
+
+      @let editImage = editForm.controls.productImage;
+      <div class="form-group">
+        <label for="editProductImage">Image URL</label>
+        <input id="editProductImage" formControlName="productImage" type="url" class="formControl" placeholder="Enter Product Image" />
+        @if (editImage.invalid && editImage.touched) {
+          <div class="error">Product image URL is required.</div>
+        }
+      </div>
+
+      @let editPrice = editForm.controls.productPrice;
+      <div class="form-group">
+        <label for="editProductPrice">Price</label>
+        <input id="editProductPrice" formControlName="productPrice" type="number" min="1" step="1" class="formControl" placeholder="Enter Product price" />
+        @if (editPrice.invalid && editPrice.touched) {
+          <div class="error">Product price is required and must be a valid number.</div>
+        }
+      </div>
+
+      <button type="submit" class="submit-button" [disabled]="editForm.invalid || admin.isPending()">
+        {{ admin.isPending() ? 'Saving…' : 'Edit Product' }}
+      </button>
+
+      @if (admin.error(); as error) {
+        <p class="form-error" role="alert">{{ error }}</p>
+      }
+    </form>
+  </div>
+</app-modal>

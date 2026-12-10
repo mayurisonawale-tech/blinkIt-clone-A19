@@ -1,0 +1,23 @@
+<h3>Categories</h3>
+
+@if (catalog.error(); as error) {
+  <p class="state-message" role="alert">{{ error }}</p>
+}
+
+<div class="categories-container">
+  @for (category of catalog.categories(); track category._id) {
+    <a class="category-card" [routerLink]="['/catalog/products', category._id]">
+      <img [src]="category.ImageURL" [alt]="category.categoryName" loading="lazy" />
+      <div class="category-info">
+        <h3>{{ category.categoryName }}</h3>
+        <div class="category-description">{{ category.Description }}</div>
+      </div>
+    </a>
+  } @empty {
+    @if (catalog.isPending()) {
+      <p class="state-message">Loading categories…</p>
+    } @else if (!catalog.error()) {
+      <p class="state-message">No categories available yet.</p>
+    }
+  }
+</div>

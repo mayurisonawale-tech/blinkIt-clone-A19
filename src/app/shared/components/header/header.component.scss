@@ -1,0 +1,109 @@
+.main-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 20px;
+    background-color: rgb(117, 233, 131);
+    min-height: 60px;
+
+    .header-left-section{
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1 1 auto;
+        min-width: 0;
+
+        .header-logo{
+            flex-shrink: 0;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: #12703b;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .header-search-bar{
+            flex: 1 1 auto;
+            min-width: 0;
+
+            input{
+                /* Was a fixed 300px, which pushed the nav off-screen on phones. */
+                width: 100%;
+                max-width: 300px;
+                height: 34px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+                padding: 0 10px;
+            }
+        }
+    }
+
+    .header-right-section{
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+
+        .nav-item{
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: inherit;
+            text-decoration: none;
+            background: none;
+            border: none;
+            font: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 4px 2px;
+            border-radius: 4px;
+
+            &:hover{
+                text-decoration: underline;
+            }
+        }
+
+        .highlight{
+            font-weight: bold;
+        }
+
+        .nav-greeting{
+            font-size: 0.9rem;
+            color: #12703b;
+            font-weight: 600;
+        }
+
+        .cart-badge{
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fff;
+            background: #12703b;
+            border-radius: 999px;
+        }
+    }
+}
+
+@media (max-width: 620px){
+    .main-header{
+        padding: 10px 14px;
+
+        .header-left-section{
+            flex: 1 1 100%;
+        }
+
+        .header-right-section{
+            flex: 1 1 100%;
+            justify-content: flex-start;
+            gap: 6px 14px;
+            font-size: 0.92rem;
+        }
+    }
+}

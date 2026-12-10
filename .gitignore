@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+
+# Build output and caches
+/dist
+/tmp
+/out-tsc
+/.angular/cache
+.angular/
+.sass-cache/
+/coverage
+
+# IDE (shared project settings in .vscode are kept)
+/.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Logs and system files
+npm-debug.log
+yarn-error.log
+*.log
+.DS_Store
+Thumbs.db
+
+# Local env overrides
+.env
+.env.*

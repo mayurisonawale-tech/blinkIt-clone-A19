@@ -1,0 +1,28 @@
+<header class="main-header">
+  <div class="header-left-section">
+    <a class="header-logo" routerLink="/">blinkit</a>
+    <div class="header-search-bar">
+      <input type="search" placeholder="Search..." aria-label="Search products" />
+    </div>
+  </div>
+
+  <nav class="header-right-section" aria-label="Account">
+    @if (auth.isAdminLoggedIn()) {
+      <a class="nav-item" routerLink="/admin/add-category" routerLinkActive="highlight">Dashboard</a>
+      <button type="button" class="nav-item" (click)="auth.logoutAdmin()">Admin Logout</button>
+    } @else if (auth.isUserLoggedIn()) {
+      <span class="nav-greeting">Hi, {{ auth.userName() }}</span>
+      <a class="nav-item cart" routerLink="/catalog/cart" routerLinkActive="highlight">
+        Cart
+        @if (cart.itemCount(); as count) {
+          <span class="cart-badge" aria-label="items in cart">{{ count }}</span>
+        }
+      </a>
+      <button type="button" class="nav-item" (click)="auth.logoutUser()">Logout</button>
+    } @else {
+      <a class="nav-item" routerLink="/admin/login" routerLinkActive="highlight">Admin Login</a>
+      <a class="nav-item" routerLink="/user/login" routerLinkActive="highlight">Login</a>
+      <a class="nav-item" routerLink="/user/register" routerLinkActive="highlight">Register</a>
+    }
+  </nav>
+</header>

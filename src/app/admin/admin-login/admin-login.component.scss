@@ -1,0 +1,46 @@
+/* Form fields and the submit button come from the global stylesheet;
+   this file only handles the card and its centring. */
+
+.admin-login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+  justify-content: center;
+  padding: 40px 20px 56px;
+
+  h2 {
+    margin: 0 0 22px;
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    font-weight: 800;
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    padding: 28px 26px 30px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    /* A tinted edge marks this as the staff-facing form. */
+    border-top: 4px solid var(--c-yellow);
+  }
+
+  .login-button {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-login-container {
+    padding: 28px 16px 40px;
+
+    form {
+      padding: 22px 18px 24px;
+    }
+  }
+}

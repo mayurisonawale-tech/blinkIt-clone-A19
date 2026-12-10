@@ -1,0 +1,61 @@
+<div class="user-register-container">
+  <h2>Create your account</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    @let userName = form.controls.userName;
+    <div class="form-group">
+      <label for="userName">Username</label>
+      <input id="userName" formControlName="userName" type="text" class="formControl" placeholder="Enter UserName" autocomplete="username" />
+      @if (userName.invalid && userName.touched) {
+        <div class="error">Required UserName!</div>
+      }
+    </div>
+
+    @let email = form.controls.email;
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" formControlName="email" type="email" class="formControl" placeholder="Enter email" autocomplete="email" />
+      @if (email.invalid && email.touched) {
+        <div class="error">{{ email.hasError('email') ? 'Enter a valid email address.' : 'Required email!' }}</div>
+      }
+    </div>
+
+    @let password = form.controls.password;
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" formControlName="password" type="password" class="formControl" placeholder="Enter password" autocomplete="new-password" />
+      @if (password.invalid && password.touched) {
+        <div class="error">Required password!</div>
+      }
+    </div>
+
+    @let mobileNo = form.controls.mobileNo;
+    <div class="form-group">
+      <label for="mobileNo">Mobile number</label>
+      <input id="mobileNo" formControlName="mobileNo" type="tel" class="formControl" placeholder="Enter mobileNo" autocomplete="tel" />
+      @if (mobileNo.invalid && mobileNo.touched) {
+        <div class="error">Required mobileNo!</div>
+      }
+    </div>
+
+    @let address = form.controls.address;
+    <div class="form-group">
+      <label for="address">Delivery address</label>
+      <input id="address" formControlName="address" type="text" class="formControl" placeholder="Enter address" autocomplete="street-address" />
+      @if (address.invalid && address.touched) {
+        <div class="error">Required address!</div>
+      }
+    </div>
+
+    <button type="submit" class="user-register-button" [disabled]="form.invalid || auth.isPending()">
+      {{ auth.isPending() ? 'Creating account…' : 'Register' }}
+    </button>
+
+    @if (auth.error(); as error) {
+      <p class="form-error" role="alert">{{ error }}</p>
+    }
+
+    <p class="form-alt">
+      Already have an account? <a routerLink="/user/login" queryParamsHandling="preserve">Log in</a>
+    </p>
+  </form>
+</div>

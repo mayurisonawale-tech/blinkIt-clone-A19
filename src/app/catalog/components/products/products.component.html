@@ -1,0 +1,35 @@
+<h2>{{ catalog.selectedCategory()?.categoryName ?? 'Products' }}</h2>
+
+@if (catalog.error(); as error) {
+  <p class="state-message" role="alert">{{ error }}</p>
+}
+
+<div class="products-container">
+  @for (product of catalog.productsWithQuantity(); track product._id) {
+    <div class="product-card">
+      <img [src]="product.imageURL" [alt]="product.productName" loading="lazy" />
+      <div class="product-info">
+        <h3>{{ product.productName }}</h3>
+        <div class="product-description">{{ product.description }}</div>
+        <div class="product-price">{{ product.price | currency: 'INR' : 'symbol' : '1.0-0' }}</div>
+        @if (product.quantity === 0) {
+          <button type="button" (click)="cart.add(product)">Add to Cart</button>
+        } @else {
+          <div>
+            <button type="button" aria-label="Remove one" (click)="cart.remove(product)">-</button>
+            <span>{{ product.quantity }}</span>
+            <button type="button" aria-label="Add one" (click)="cart.add(product)">+</button>
+          </div>
+        }
+      </div>
+    </div>
+  } @empty {
+    @if (catalog.productsLoading()) {
+      <p class="state-message">Loading products…</p>
+    } @else if (!catalog.error()) {
+      <p class="state-message">
+        No products in this category yet. <a routerLink="/catalog/categories">Browse other categories</a>
+      </p>
+    }
+  }
+</div>

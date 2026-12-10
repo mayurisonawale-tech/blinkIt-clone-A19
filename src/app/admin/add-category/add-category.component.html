@@ -1,0 +1,114 @@
+<div class="add-category-container">
+  <div class="add-category-form-container">
+    <form [formGroup]="addForm" (ngSubmit)="submitAdd()">
+      @let name = addForm.controls.categoryName;
+      <div class="form-group">
+        <label for="categoryName">Category Name</label>
+        <input id="categoryName" type="text" formControlName="categoryName" class="form-control" placeholder="Enter Category Name" />
+        @if (name.invalid && name.touched) {
+          <div class="error">Category name is required.</div>
+        }
+      </div>
+
+      @let description = addForm.controls.categoryDescription;
+      <div class="form-group">
+        <label for="categoryDescription">Category Description</label>
+        <input id="categoryDescription" type="text" formControlName="categoryDescription" class="form-control" placeholder="Enter Category Description" />
+        @if (description.invalid && description.touched) {
+          <div class="error">Category description is required.</div>
+        }
+      </div>
+
+      @let image = addForm.controls.categoryImage;
+      <div class="form-group">
+        <label for="categoryImage">Category Image URL</label>
+        <input id="categoryImage" type="url" formControlName="categoryImage" class="form-control" placeholder="Enter Category Image URL" />
+        @if (image.invalid && image.touched) {
+          <div class="error">Category image URL is required.</div>
+        }
+      </div>
+
+      <button type="submit" class="submit-button" [disabled]="addForm.invalid || admin.isPending()">
+        {{ admin.isPending() && !editing() ? 'Saving…' : 'Add Category' }}
+      </button>
+
+      @if (!editing() && admin.error(); as error) {
+        <p class="form-error" role="alert">{{ error }}</p>
+      }
+    </form>
+  </div>
+
+  <div class="add-category-list-container">
+    <div class="categories-list">
+      @if (catalog.isPending() && !catalog.categories().length) {
+        <p class="state-message">Loading categories…</p>
+      }
+      <ul>
+        @for (category of catalog.categories(); track category._id) {
+          <li>
+            <a class="category-link" [routerLink]="['/admin/add-product', category._id]">
+              <img [src]="category.ImageURL" [alt]="category.categoryName" class="category-image" loading="lazy" />
+              <div class="Category-details">
+                <div class="category-name">
+                  <strong>{{ category.categoryName }}</strong>
+                </div>
+                <div class="category-description">{{ category.Description }}</div>
+                <button type="button" class="edit-category-btn" (click)="openEdit(category, $event)">Edit</button>
+              </div>
+            </a>
+          </li>
+        } @empty {
+          @if (!catalog.isPending()) {
+            <li class="state-message">No categories yet. Add your first one.</li>
+          }
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Edit dialog: opens while a category is being edited. -->
+<app-modal [open]="!!editing()" label="Edit category" (closed)="closeEdit()">
+  <div class="edit-category-form-container">
+    <div class="edit-category-header">
+      <h3>Edit Category</h3>
+      <button type="button" class="close-button" aria-label="Close" (click)="closeEdit()">✕</button>
+    </div>
+    <form [formGroup]="editForm" (ngSubmit)="submitEdit()">
+      @let editName = editForm.controls.categoryName;
+      <div class="form-group">
+        <label for="editCategoryName">Category Name</label>
+        <input id="editCategoryName" formControlName="categoryName" type="text" class="form-control" placeholder="Enter category name" />
+        @if (editName.invalid && editName.touched) {
+          <div class="error">Category name is required.</div>
+        }
+      </div>
+
+      @let editDescription = editForm.controls.categoryDescription;
+      <div class="form-group">
+        <label for="editCategoryDescription">Category Description</label>
+        <textarea id="editCategoryDescription" formControlName="categoryDescription" class="form-control" placeholder="Enter category description"></textarea>
+        @if (editDescription.invalid && editDescription.touched) {
+          <div class="error">Category description is required.</div>
+        }
+      </div>
+
+      @let editImage = editForm.controls.categoryImage;
+      <div class="form-group">
+        <label for="editCategoryImage">Category Image URL</label>
+        <input id="editCategoryImage" formControlName="categoryImage" type="url" class="form-control" placeholder="Enter category image URL" />
+        @if (editImage.invalid && editImage.touched) {
+          <div class="error">Category image URL is required.</div>
+        }
+      </div>
+
+      <button type="submit" class="submit-button" [disabled]="editForm.invalid || admin.isPending()">
+        {{ admin.isPending() ? 'Saving…' : 'Update Category' }}
+      </button>
+
+      @if (admin.error(); as error) {
+        <p class="form-error" role="alert">{{ error }}</p>
+      }
+    </form>
+  </div>
+</app-modal>

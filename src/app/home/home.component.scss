@@ -1,0 +1,444 @@
+// Landing page. Palette is built around the green already used by the header
+// (rgb(117, 233, 131)), with a warm yellow as the accent.
+
+$green-bright: #75e983;
+$green:        #1f9d55;
+$green-deep:   #12703b;
+$green-tint:   #eaf9ee;
+$yellow:       #ffc93c;
+$ink:          #16181d;
+$muted:        #5d6470;
+$surface:      #ffffff;
+$surface-alt:  #f4f8f5;
+$border:       #e2e9e4;
+$radius:       14px;
+$shadow:       0 2px 4px rgba(16, 24, 20, 0.04), 0 12px 28px rgba(16, 24, 20, 0.07);
+
+$bp-lg: 1080px;
+$bp-md: 900px;
+$bp-sm: 620px;
+
+:host {
+  display: block;
+  color: $ink;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  /* The page alternates white and tinted bands. Without this the plain
+     sections inherit the tinted body background and the rhythm is lost. */
+  background: $surface;
+}
+
+// ---------------------------------------------------------------- buttons
+
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: translateY(0); }
+
+  &--primary {
+    background: $green;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(31, 157, 85, 0.28);
+
+    &:hover { background: $green-deep; }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $green-deep;
+    border: 2px solid $green-bright;
+
+    &:hover { background: $green-tint; }
+  }
+
+  &--lg {
+    padding: 16px 38px;
+    font-size: 1.05rem;
+  }
+}
+
+// ---------------------------------------------------------------- hero
+
+.hero {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(117, 233, 131, 0.34), transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(255, 201, 60, 0.28), transparent 38%),
+    linear-gradient(160deg, #f3fbf5 0%, #ffffff 68%);
+  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem clamp(3rem, 7vw, 5.5rem);
+
+  &__inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  &__title {
+    margin: 0 0 1rem;
+    /* Capped so "delivered to your door" holds one line on desktop
+       instead of dropping a lone "door". */
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+
+  &__title-accent {
+    display: block;
+    color: $green-deep;
+  }
+
+  &__lede {
+    margin: 0 0 1.9rem;
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    color: $muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  &__art {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  &__art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    padding: 1.4rem;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 26px;
+    box-shadow: $shadow;
+  }
+
+  &__art-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    border-radius: $radius;
+    background: $surface-alt;
+    font-size: clamp(1.6rem, 4.4vw, 2.3rem);
+  }
+
+  &__art-badge {
+    position: absolute;
+    /* Hangs off the card corner. Nudged further out so it stops covering
+       the bottom-right tile. */
+    right: -1.1rem;
+    bottom: -1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.7rem 1.2rem;
+    border-radius: $radius;
+    background: $yellow;
+    color: $ink;
+    box-shadow: $shadow;
+
+    strong { font-size: 1.2rem; line-height: 1.1; }
+    small  { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  }
+}
+
+.pill {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(117, 233, 131, 0.24);
+  color: $green-deep;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+// ---------------------------------------------------------------- login notice
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 1.7rem 0 0;
+  padding: 0.95rem 1.15rem;
+  max-width: 34rem;
+  border-radius: $radius;
+  border: 1px solid #f3e2b0;
+  background: #fffaeb;
+  font-size: 0.95rem;
+  color: #6b5518;
+
+  a {
+    color: $green-deep;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  &__icon { flex-shrink: 0; }
+
+  &--ok {
+    border-color: #bfe8cd;
+    background: $green-tint;
+    color: $green-deep;
+  }
+}
+
+// ---------------------------------------------------------------- sections
+
+.section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: clamp(2.75rem, 6vw, 4.5rem) 1.25rem;
+
+  &--alt {
+    max-width: none;
+    background: $surface-alt;
+    border-top: 1px solid $border;
+    border-bottom: 1px solid $border;
+
+    .section__head,
+    .feature-grid {
+      max-width: 1140px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__head {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    text-align: center;
+  }
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  &__sub {
+    margin: 0;
+    color: $muted;
+  }
+}
+
+// ---------------------------------------------------------------- categories
+
+.cat-grid {
+  display: grid;
+  /* Explicit counts rather than auto-fit: there are 8 tiles, and auto-fit
+     packed 7 onto one row leaving a single orphan on the next. */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem 0.9rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+  color: $ink;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $green-bright;
+    box-shadow: $shadow;
+  }
+
+  &__icon { font-size: 2.1rem; }
+
+  &__label {
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+}
+
+// ---------------------------------------------------------------- features
+
+.feature-grid {
+  display: grid;
+  /* 4 cards: one row on wide screens, 2x2 on tablets, stacked on phones. */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+
+.feature-card {
+  padding: 1.6rem 1.4rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0.9rem;
+    border-radius: 12px;
+    background: $green-tint;
+    font-size: 1.4rem;
+  }
+
+  &__title {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  &__copy {
+    margin: 0;
+    font-size: 0.93rem;
+    color: $muted;
+  }
+}
+
+// ---------------------------------------------------------------- steps
+
+.steps {
+  display: grid;
+  /* 3 steps stay on one row, or stack. A 2+1 break reads as a mistake. */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  padding: 1.5rem 1.4rem;
+  border-radius: $radius;
+  background: $surface;
+  border: 1px solid $border;
+
+  &__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 0.8rem;
+    border-radius: 50%;
+    background: $green;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  &__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.03rem;
+    font-weight: 700;
+  }
+
+  &__copy {
+    margin: 0;
+    font-size: 0.93rem;
+    color: $muted;
+  }
+}
+
+// ---------------------------------------------------------------- closer
+
+.closer {
+  padding: clamp(2.75rem, 6vw, 4.5rem) 1.25rem;
+  text-align: center;
+  background: linear-gradient(140deg, $green-tint 0%, #fffdf3 100%);
+  border-top: 1px solid $border;
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    font-weight: 800;
+  }
+
+  &__copy {
+    margin: 0 0 1.6rem;
+    color: $muted;
+  }
+}
+
+// ---------------------------------------------------------------- responsive
+
+// Tablets and small laptops: step the wide grids down a level so they
+// break evenly instead of leaving an orphan on the last row.
+@media (max-width: $bp-lg) {
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: $bp-md) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .steps { grid-template-columns: 1fr; }
+
+  // Centred under the card once the hero stacks.
+  .hero__art-badge {
+    right: 50%;
+    bottom: -1.2rem;
+    transform: translateX(50%);
+  }
+
+  .hero__lede {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__actions { justify-content: center; }
+
+  .notice {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  // Decorative art sits above the copy once the columns collapse.
+  .hero__art {
+    order: -1;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero__actions { flex-direction: column; }
+
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .feature-grid { grid-template-columns: 1fr; }
+
+  .hero__art-badge {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: -1.2rem;
+  }
+}
